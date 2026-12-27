@@ -16,7 +16,7 @@
 ---
 
 ## 📱 Contact & Social
-- **WhatsApp (international, digits only, e.g. 201001234567):**
+- **WhatsApp:** 201026000056 (confirmed by Ahmed 2026-12-28; lives in `src/data/Config.ts`)
 - **Phone:**
 - **Email:**
 - **Instagram:**
@@ -46,7 +46,7 @@
 ## 📄 Pages & Content
 - **Pages:** (e.g. Home, About, Services, Gallery, Contact)
 - **Main CTA:** (e.g. Book on WhatsApp, Call, Order)
-- **Contact method:** WhatsApp button / EmailJS form / both
+- **Contact method:** the contact form opens WhatsApp with the message filled in; the visitor presses send there. Nothing is stored on the site
 - **Services or products:** (list, with prices if shown)
 - **Copy (text):** provided by client / Claude writes it (Arabic + English)
 - **Testimonials:** provided / not needed

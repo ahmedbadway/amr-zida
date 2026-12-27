@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import LogoMark from './LogoMark'
+import { CONFIG } from '../data/Config'
 import type { Page } from '../types'
 
 type Props = { onNav: (p: Page) => void }
@@ -13,8 +14,8 @@ const QUICK_LINKS: { id: Page; label: string }[] = [
 const SERVICES = ['Facade Design', 'Interior Design', 'Decoration', 'Full Service']
 
 const CONTACT = [
-  { label: 'Email', value: 'hello@atelieramr.com' },
-  { label: 'Phone', value: '01026000056' },
+  { label: 'Email', value: CONFIG.email },
+  { label: 'Phone', value: CONFIG.phone },
   { label: 'Hours', value: 'Mon – Fri · 09:30 – 18:00' },
 ]
 
