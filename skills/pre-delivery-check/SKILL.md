@@ -115,31 +115,7 @@ This is a checklist, not a penetration test. Never write that the site is "100% 
 
 ---
 
-## 11. Privacy & legal content
-
-A content check, not legal advice. Never invent client facts, policies, licence numbers, reviews or certificates: write `[PLACEHOLDER]` and list it for Ahmed. Never write "legally compliant" in the report. N/A is a valid result.
-
-**A. Every site**
-- Business name, city or address, and a working phone or WhatsApp are visible, and match Config
-- Reviews, star ratings, client counts and before/after photos: the client confirmed they are real, otherwise remove them. Never write a review
-- Claims such as "number 1", "guaranteed" or "100%" have proof from the client, otherwise soften the wording. Medical claims always go to the client for approval
-- Photos, logos, fonts and videos belong to the client or have a licence. List any whose source is unknown
-- List everything that sends visitor data out: forms, analytics, pixels, maps, video embeds, fonts loaded from another site
-
-**B. Only if the project has it**
-- **Form:** ask only for the fields the client needs; one line beside the submit button says what the data is used for, with a link to the privacy page. Never ask for a medical condition, ID number or card number in a normal contact form
-- **Form, login, orders or tracking:** a privacy page in both languages: what is collected, why, who receives it, how long it is kept, how to ask for deletion
-- **Analytics, pixels or advertising cookies:** they load only after the visitor accepts, and "Decline" is as easy as "Accept". No tracking means no cookie banner: do not add one
-- **Maps and video embeds:** load on click or near view, and are named in the privacy page
-- **Selling online:** full price with delivery fees before ordering; seller name, address, phone, email, commercial register and tax card numbers; a return policy written with the client. In Egypt remote sales normally carry a 14-day right to return (Law 181 of 2018), with exceptions such as made-to-order items
-- **Clinic, or any site that stores customer data:** tell Ahmed that the client should ask a lawyer about the Personal Data Protection Law (151 of 2020), in force with its regulations since November 2026. Health data has stricter rules
-- **Clients or visitors outside Egypt:** note the country in the report; its own rules may apply
-
-Alt text, contrast, keyboard use and button labels are already covered in section 6.
-
----
-
-## 12. Report (in Egyptian Arabic)
+## 11. Report (in Egyptian Arabic)
 
 One table:
 
@@ -157,4 +133,3 @@ Then:
   4. If the client will upload images: he has a GitHub account and is added as a collaborator
   5. Domain and DNS, if the client has his own domain
   6. Any leaked key: rotate it in the provider's dashboard
-  7. The client approves the reviews, claims, photo rights and policy pages in writing
