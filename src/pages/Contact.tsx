@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { asset } from '../utils/asset'
+import { CONFIG } from '../data/Config'
 
 const stagger = {
   animate: { transition: { staggerChildren: 0.07, delayChildren: 0.1 } },
@@ -24,10 +25,23 @@ function validate(form: FormState): Errors {
   return e
 }
 
+function whatsappLink(form: FormState) {
+  const lines = [
+    'New enquiry from the website',
+    `Name: ${form.name.trim()}`,
+    `Email: ${form.email.trim()}`,
+    ...(form.phone.trim() ? [`Phone: ${form.phone.trim()}`] : []),
+    `Service: ${form.service}`,
+    '',
+    form.message.trim(),
+  ]
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
+}
+
 export default function Contact() {
   const [form, setForm]     = useState<FormState>(INITIAL_FORM)
   const [errors, setErrors] = useState<Errors>({})
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
+  const [opened, setOpened] = useState(false)
 
   const update = (k: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setForm(f => ({ ...f, [k]: e.target.value }))
@@ -38,17 +52,14 @@ export default function Contact() {
     ev.preventDefault()
     const e = validate(form)
     if (Object.keys(e).length) { setErrors(e); return }
-    setStatus('sending')
-    setTimeout(() => {
-      setStatus('sent')
-      setForm(INITIAL_FORM)
-      setTimeout(() => setStatus('idle'), 5000)
-    }, 1200)
+    // The visitor still has to press send in WhatsApp, so the form is kept, not cleared.
+    window.open(whatsappLink(form), '_blank', 'noopener')
+    setOpened(true)
   }
 
   const info = [
-    { label: 'Email',  lines: ['hello@atelieramr.com']           },
-    { label: 'Phone',  lines: ['01026000056']                     },
+    { label: 'Email',  lines: [CONFIG.email] },
+    { label: 'Phone',  lines: [CONFIG.phone] },
     { label: 'Hours',  lines: ['Monday — Friday', '09:30 — 18:00'] },
   ]
 
@@ -93,26 +104,39 @@ export default function Contact() {
 
           {/* Form */}
           <AnimatePresence mode="wait">
-            {status === 'sent' ? (
+            {opened ? (
               <motion.div
-                key="success"
+                key="opened"
+                role="status"
                 className="flex flex-col items-start gap-4 py-16"
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="w-12 h-12 rounded-full border border-walnut/40 flex items-center justify-center mb-2">
-                  <svg viewBox="0 0 24 24" className="w-5 h-5 text-walnut" fill="none" aria-hidden="true">
-                    <path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
                 <h3 className="font-display font-light text-cream text-[36px]">
-                  Thank you.
+                  One more step.
                 </h3>
                 <p className="font-body text-[14px] font-light text-cream/55 leading-relaxed max-w-sm">
-                  We've received your message and will be in touch personally within two working days.
+                  Your message is ready in WhatsApp. Press send there and it reaches us. We reply personally within two working days.
                 </p>
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-5 mt-4">
+                  <a
+                    href={whatsappLink(form)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-body text-[11px] tracking-[0.25em] uppercase px-10 py-4 bg-walnut hover:bg-walnut-dark text-cream transition-colors duration-250"
+                  >
+                    Open WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setOpened(false)}
+                    className="font-body text-[13px] py-3 text-cream/75 hover:text-walnut transition-colors duration-200"
+                  >
+                    Edit message
+                  </button>
+                </div>
               </motion.div>
             ) : (
               <motion.form
@@ -163,11 +187,11 @@ export default function Contact() {
                 <motion.div className="flex items-center gap-6 mt-10" variants={slideUp}>
                   <motion.button
                     type="submit"
-                    disabled={status === 'sending'}
+                    disabled={!CONFIG.whatsapp}
                     className="font-body text-[11px] tracking-[0.25em] uppercase px-10 py-4 bg-walnut hover:bg-walnut-dark text-cream disabled:opacity-50 disabled:hover:bg-walnut transition-colors duration-250"
                     whileTap={{ scale: 0.97 }}
                   >
-                    {status === 'sending' ? 'Sending…' : 'Send Enquiry'}
+                    {CONFIG.whatsapp ? 'Send on WhatsApp' : 'Not available yet'}
                   </motion.button>
                 </motion.div>
               </motion.form>
