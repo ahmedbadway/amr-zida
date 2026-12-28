@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // GitHub Pages serves this site over plain http too, and its "Enforce HTTPS" box is locked: move visitors to https here.
+      if (location.protocol === 'http:' && location.hostname.endsWith('.github.io')) {
+        location.replace('https:' + location.href.slice(5))
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Amr Ziada Interiors — Luxurious, Modern, Unique</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
