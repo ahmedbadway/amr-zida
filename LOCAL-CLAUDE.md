@@ -1,4 +1,4 @@
-# Project: [Project Name]
+# Project: Amr Ziada Interiors
 
 > Project brief for this client. Fill what you know; leave the rest empty.
 > Claude reads this after CLAUDE.md. Anything written here wins over CLAUDE.md for this project.
@@ -6,9 +6,9 @@
 ---
 
 ## 👤 Client
-- **Name (Arabic / English):**
-- **Field:** (e.g. dental clinic, perfume brand, interior studio)
-- **City:**
+- **Name (Arabic / English):** عمرو زيادة / Amr Ziada Interiors
+- **Field:** interior design, facades, decoration
+- **City:** Cairo
 - **Years of experience:**
 - **Target audience:** (who visits the site, age, what they want)
 - **What makes them different:** (1-2 lines)
@@ -18,7 +18,7 @@
 ## 📱 Contact & Social
 - **WhatsApp:** 201026000056 (confirmed by Ahmed 2026-12-28; lives in `src/data/Config.ts`)
 - **Phone:**
-- **Email:**
+- **Email:** [PLACEHOLDER] `hello@atelieramr.com` in Config looks like a sample; Ahmed will bring the real one
 - **Instagram:**
 - **TikTok:**
 - **Facebook:**
@@ -44,7 +44,7 @@
 ---
 
 ## 📄 Pages & Content
-- **Pages:** (e.g. Home, About, Services, Gallery, Contact)
+- **Pages:** Home, Projects (`#projects`), Contact (`#contact`). The page lives in the address, so Back and shared links work
 - **Main CTA:** (e.g. Book on WhatsApp, Call, Order)
 - **Contact method:** the contact form opens WhatsApp with the message filled in; the visitor presses send there. Nothing is stored on the site
 - **Services or products:** (list, with prices if shown)
@@ -71,4 +71,16 @@
 ---
 
 ## 💬 Notes
-(anything else about the client or the project)
+### Decided by Ahmed, 1 Jan 2027
+- The numbers (15+ years, 180 projects, 65 awards, 3 countries) are real and confirmed with Amr
+- The project photos are Amr's own work
+- "Coastal Retreat" lost its description because it spoke of the Atlantic while the place is Cairo. Amr sends the real text
+- Arabic and light mode: yes, in a separate PR
+
+### Still open
+- `Project-4.jpg` and `Project-7.jpg` are the same file, shown as two projects (Bel Air Residence, Studio Atelier)
+
+### How it works now
+- `BackgroundVideo.tsx`: every background video is silent, loads and plays only on screen, and stays on its poster with reduced motion
+- `Rotation360.tsx`: tap, click or Enter turns the card; a sideways swipe turns it too. Keep `touchAction: 'pan-y'`: without it Chrome on phones reads the swipe as Back and leaves the site
+- Small accent text uses `walnut` on near-black, `walnut-light` on charcoal, cream over photos. Buttons use `walnut-dark`. All text measured at WCAG AA over the real photo and video pixels at 375, 768 and 1440

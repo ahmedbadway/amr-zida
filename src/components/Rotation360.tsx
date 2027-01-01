@@ -13,6 +13,7 @@ export default function Rotation360({ project }: { project: Project }) {
   const lastTime     = useRef(0)
   const lastVel      = useRef(0)
   const dragging     = useRef(false)
+  const moved        = useRef(false)
 
   const rawRot  = useMotionValue(0)
   const rot     = useSpring(rawRot, { stiffness: 180, damping: 26, mass: 0.4 })
@@ -27,6 +28,7 @@ export default function Rotation360({ project }: { project: Project }) {
   const onPointerDown = useCallback((e: React.PointerEvent) => {
     e.currentTarget.setPointerCapture(e.pointerId)
     dragging.current     = true
+    moved.current        = false
     dragStartX.current   = e.clientX
     dragStartRot.current = rawRot.get()
     lastX.current        = e.clientX
@@ -40,12 +42,25 @@ export default function Rotation360({ project }: { project: Project }) {
     lastVel.current  = ((e.clientX - lastX.current) / dt) * 16
     lastX.current    = e.clientX
     lastTime.current = Date.now()
+    if (Math.abs(e.clientX - dragStartX.current) > 6) moved.current = true
     rawRot.set(dragStartRot.current + (e.clientX - dragStartX.current) * 0.65)
   }, [rawRot])
 
-  const onPointerUp = useCallback(() => {
+  // Show the other side: a tap, a click, or Enter on the keyboard
+  const flip = useCallback(() => {
+    const half = Math.round(rawRot.get() / 180) * 180
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      rawRot.jump(half + 180)
+      rot.jump(half + 180)
+      return
+    }
+    animate(rawRot, half + 180, { type: 'spring', stiffness: 120, damping: 22 })
+  }, [rawRot, rot])
+
+  const onPointerUp = useCallback((e: React.PointerEvent) => {
     if (!dragging.current) return
     dragging.current = false
+    if (!moved.current && e.type === 'pointerup') { flip(); return }
     const v   = lastVel.current
     const cur = rawRot.get()
     if (snapMode) {
@@ -53,7 +68,7 @@ export default function Rotation360({ project }: { project: Project }) {
     } else {
       animate(rawRot, cur + v * 10, { type: 'spring', velocity: v * 5, stiffness: 55, damping: 18 })
     }
-  }, [rawRot, snapMode, snapNearest90])
+  }, [rawRot, snapMode, snapNearest90, flip])
 
   const reset = useCallback(() => {
     const cur  = rawRot.get()
@@ -70,7 +85,12 @@ export default function Rotation360({ project }: { project: Project }) {
       <div style={{ perspective: '1200px' }} className="w-full aspect-[3/4]">
         <motion.div
           className="w-full h-full relative cursor-grab active:cursor-grabbing"
-          style={{ rotateY: rot, transformStyle: 'preserve-3d' }}
+          role="button"
+          tabIndex={0}
+          aria-label={`${project.title}: turn the card`}
+          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip() } }}
+          // pan-y: a sideways swipe turns the card. Without it Chrome on phones takes the swipe as "Back" and leaves the site.
+          style={{ rotateY: rot, transformStyle: 'preserve-3d', touchAction: 'pan-y' }}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -81,18 +101,18 @@ export default function Rotation360({ project }: { project: Project }) {
           {/* Front */}
           <div className="absolute inset-0 overflow-hidden" style={{ backfaceVisibility: 'hidden' }}>
             <img src={asset(project.img)} alt={project.title} className="w-full h-full object-cover" draggable={false} />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6">
-              <span className="text-walnut text-[10px] tracking-[0.28em] uppercase font-body">{project.tag}</span>
+              <span className="text-cream text-[12px] tracking-[0.14em] uppercase font-body">{project.tag}</span>
               <div className="font-display text-2xl text-cream mt-1.5 leading-tight">{project.title}</div>
-              <div className="text-cream/50 text-[12px] font-body mt-1">{project.location} · {project.year}</div>
+              <div className="text-cream/75 text-[12px] font-body mt-1">{project.location} · {project.year}</div>
             </div>
             <motion.div
               className="absolute top-4 right-4 bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full"
               animate={{ opacity: isHovered ? 1 : 0 }}
               transition={{ duration: 0.2 }}
             >
-              <span className="text-cream/70 text-[10px] tracking-widest uppercase font-body">Drag to rotate</span>
+              <span className="text-cream/70 text-[12px] tracking-widest uppercase font-body">Drag to rotate</span>
             </motion.div>
           </div>
 
@@ -101,10 +121,10 @@ export default function Rotation360({ project }: { project: Project }) {
             className="absolute inset-0 bg-card border border-white/5 p-8 flex flex-col justify-center"
             style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}
           >
-            <span className="text-walnut text-[10px] tracking-[0.28em] uppercase font-body mb-4">{project.tag}</span>
+            <span className="text-walnut text-[12px] tracking-[0.14em] uppercase font-body mb-4">{project.tag}</span>
             <h3 className="font-display text-cream font-light leading-tight" style={{ fontSize: 'clamp(28px,3vw,40px)' }}>{project.title}</h3>
-            <p className="text-cream/50 text-[13px] font-body font-light mt-4 leading-relaxed">{project.description}</p>
-            <div className="mt-5 flex items-center gap-3 text-cream/30 text-[11px] font-body">
+            {project.description && <p className="text-cream/75 text-[14px] font-body font-light mt-4 leading-relaxed">{project.description}</p>}
+            <div className="mt-5 flex items-center gap-3 text-cream/75 text-[12px] font-body">
               <span>{project.location}</span><span>·</span><span>{project.year}</span>
             </div>
           </div>
@@ -113,7 +133,7 @@ export default function Rotation360({ project }: { project: Project }) {
 
       {/* Controls */}
       <motion.div
-        className="absolute bottom-4 right-4 flex items-center gap-2"
+        className="absolute bottom-4 right-4 hidden [@media(hover:hover)]:flex items-center gap-2"
         animate={{ opacity: isHovered ? 1 : 0 }}
         transition={{ duration: 0.2 }}
       >
@@ -127,7 +147,7 @@ export default function Rotation360({ project }: { project: Project }) {
           />
         </svg>
         <motion.button onClick={reset} aria-label="Reset rotation"
-          className="w-8 h-8 flex items-center justify-center border border-white/15 text-cream/50 hover:text-cream bg-black/40 backdrop-blur-sm rounded-sm"
+          className="w-8 h-8 flex items-center justify-center border border-white/15 text-cream/75 hover:text-cream bg-black/40 backdrop-blur-sm rounded-sm"
           whileHover={{ scale: 1.1, rotate: -30 }} whileTap={{ scale: 0.9 }}
         >
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true">
@@ -136,7 +156,7 @@ export default function Rotation360({ project }: { project: Project }) {
           </svg>
         </motion.button>
         <motion.button onClick={() => setSnapMode(s => !s)}
-          className={`h-8 px-2.5 text-[9px] tracking-widest uppercase border backdrop-blur-sm rounded-sm font-body ${snapMode ? 'border-walnut/60 text-walnut bg-walnut/10' : 'border-white/15 text-cream/40 bg-black/40'}`}
+          className={`h-8 px-2.5 text-[12px] tracking-widest uppercase border backdrop-blur-sm rounded-sm font-body ${snapMode ? 'border-walnut/60 text-walnut bg-walnut/10' : 'border-white/15 text-cream/75 bg-black/40'}`}
           whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
         >{snapMode ? 'Snap' : 'Free'}</motion.button>
       </motion.div>

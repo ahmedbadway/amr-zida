@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import BackgroundVideo from '../components/BackgroundVideo'
 import { asset } from '../utils/asset'
 import type { PageProps } from '../types'
 
@@ -32,19 +33,10 @@ export default function Home({ onNav }: PageProps) {
     <div>
       {/* Hero 1 — video */}
       <section className="relative h-screen overflow-hidden flex items-end">
-        <video
-          src={asset('videos/Home-1.mp4')}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster={asset('images/Home-2.jpg')}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
+        <BackgroundVideo src="videos/Home-1.mp4" poster="images/Home-2.jpg" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/15" />
         <div className="relative z-10 w-full max-w-6xl mx-auto px-8 md:px-12 pb-20">
-          <motion.span className="text-walnut text-[10px] tracking-[0.32em] uppercase font-body font-bold block mb-5" {...fadeUp(0.1)}>
+          <motion.span className="text-cream text-[12px] tracking-[0.14em] uppercase font-body font-bold block mb-5" {...fadeUp(0.1)}>
             Interior Design Studio
           </motion.span>
           <motion.h1
@@ -54,17 +46,17 @@ export default function Home({ onNav }: PageProps) {
           >
             Interiors<br />Designed<br />With Intent.
           </motion.h1>
-          <motion.p className="font-body text-[15px] font-light text-cream/65 leading-[1.75] max-w-sm mt-7" {...fadeUp(0.35)}>
+          <motion.p className="font-body text-[15px] font-light text-cream/80 leading-[1.75] max-w-sm mt-7" {...fadeUp(0.35)}>
             A small, deliberate studio working closely with clients to create spaces that feel both modern and quietly inevitable.
           </motion.p>
           <motion.div className="flex gap-3 mt-10" {...fadeUp(0.45)}>
             <button
               onClick={() => onNav('projects')}
-              className="bg-cream text-charcoal text-[11px] tracking-[0.25em] uppercase px-10 py-4 font-body hover:bg-walnut hover:text-cream transition-colors duration-200"
+              className="bg-cream text-charcoal text-[12px] tracking-[0.05em] sm:tracking-[0.14em] uppercase px-4 sm:px-10 py-4 whitespace-nowrap font-body hover:bg-walnut hover:text-cream transition-colors duration-200"
             >View Our Work</button>
             <button
               onClick={() => onNav('contact')}
-              className="border border-cream/35 text-cream text-[11px] tracking-[0.25em] uppercase px-10 py-4 font-body hover:bg-white/10 transition-colors duration-200"
+              className="border border-cream/35 text-cream text-[12px] tracking-[0.05em] sm:tracking-[0.14em] uppercase px-4 sm:px-10 py-4 whitespace-nowrap font-body hover:bg-white/10 transition-colors duration-200"
             >Start a Project</button>
           </motion.div>
         </div>
@@ -76,7 +68,7 @@ export default function Home({ onNav }: PageProps) {
           {stats.map((s, i) => (
             <motion.div key={s.l} {...fadeUp(i * 0.08)}>
               <div className="font-display text-[52px] font-light text-cream leading-none">{s.n}</div>
-              <div className="font-body text-[10px] tracking-[0.22em] uppercase text-cream/55 mt-2">{s.l}</div>
+              <div className="font-body text-[12px] tracking-[0.14em] uppercase text-cream/75 mt-2">{s.l}</div>
             </motion.div>
           ))}
         </div>
@@ -85,7 +77,7 @@ export default function Home({ onNav }: PageProps) {
       {/* Hero 2 — image */}
       <section className="relative h-screen overflow-hidden flex items-center">
         <img src={asset('images/Home-2.jpg')} alt="Studio interior by Amr Ziada" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/5" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/75 to-black/65 lg:via-black/65 lg:to-black/5" />
         <div className="relative z-10 max-w-6xl w-full mx-auto px-8 md:px-12">
           <motion.div
             className="max-w-[520px]"
@@ -97,12 +89,12 @@ export default function Home({ onNav }: PageProps) {
             <h2 className="font-display font-light text-cream leading-[1.1]" style={{ fontSize: 'clamp(36px, 3.5vw, 56px)' }}>
               Spaces that feel quietly inevitable.
             </h2>
-            <p className="font-body text-[15px] font-light text-cream/65 leading-[1.8] mt-6">
+            <p className="font-body text-[15px] font-light text-cream/80 leading-[1.8] mt-6">
               Amr is a deliberate studio. We work closely with a handful of clients each year to design interiors that prioritise warmth, longevity, and the texture of real materials.
             </p>
             <button
               onClick={() => onNav('contact')}
-              className="mt-9 border border-cream/35 text-cream text-[11px] tracking-[0.25em] uppercase px-9 py-3.5 font-body hover:bg-white/10 transition-colors duration-200"
+              className="mt-9 border border-cream/35 text-cream text-[12px] tracking-[0.14em] uppercase px-9 py-3.5 font-body hover:bg-white/10 transition-colors duration-200"
             >Our Philosophy</button>
           </motion.div>
         </div>
@@ -113,7 +105,7 @@ export default function Home({ onNav }: PageProps) {
         <div className="max-w-6xl mx-auto px-8 md:px-12 py-24">
           <div className="flex items-end justify-between mb-14">
             <div>
-              <span className="text-walnut text-[10px] tracking-[0.32em] uppercase font-body font-bold block mb-4">What We Do</span>
+              <span className="text-walnut text-[12px] tracking-[0.14em] uppercase font-body font-bold block mb-4">What We Do</span>
               <h2 className="font-display font-light text-cream" style={{ fontSize: 'clamp(34px, 3vw, 48px)' }}>A complete design service.</h2>
             </div>
           </div>
@@ -127,10 +119,10 @@ export default function Home({ onNav }: PageProps) {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
               >
-                <div className="grid grid-cols-[60px_1fr_2fr] items-center gap-8 py-8">
-                  <span className="font-display text-[26px] text-walnut/30 group-hover:text-walnut transition-colors duration-300">{s.num}</span>
+                <div className="grid grid-cols-[40px_1fr] md:grid-cols-[60px_1fr_2fr] items-center gap-x-6 gap-y-3 md:gap-8 py-8">
+                  <span className="font-display text-[26px] text-walnut group-hover:text-walnut transition-colors duration-300">{s.num}</span>
                   <h3 className="font-display font-light text-[24px] text-cream">{s.title}</h3>
-                  <p className="font-body text-[13px] font-light text-cream/50 leading-relaxed">{s.desc}</p>
+                  <p className="col-start-2 md:col-start-auto font-body text-[14px] font-light text-cream/75 leading-relaxed">{s.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -147,7 +139,7 @@ export default function Home({ onNav }: PageProps) {
             </div>
             <button
               onClick={() => onNav('projects')}
-              className="hidden md:block border border-white/15 text-cream/60 text-[10px] tracking-[0.22em] uppercase px-6 py-2.5 font-body hover:text-cream hover:border-white/30 transition-all duration-200"
+              className="hidden md:block border border-white/15 text-cream/80 text-[12px] tracking-[0.14em] uppercase px-6 py-2.5 font-body hover:text-cream hover:border-white/30 transition-all duration-200"
             >All Projects</button>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -163,11 +155,11 @@ export default function Home({ onNav }: PageProps) {
                 onClick={() => onNav('projects')}
               >
                 <img src={asset(p.src)} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <span className="text-walnut text-[10px] tracking-[0.24em] uppercase font-body block mb-2">{p.tag}</span>
+                  <span className="text-cream text-[12px] tracking-[0.14em] uppercase font-body block mb-2">{p.tag}</span>
                   <div className="font-display text-xl text-cream leading-tight">{p.title}</div>
-                  <div className="font-body text-[12px] text-cream/50 mt-1 font-light">{p.loc}</div>
+                  <div className="font-body text-[12px] text-cream/75 mt-1 font-light">{p.loc}</div>
                 </div>
               </motion.div>
             ))}
@@ -177,16 +169,7 @@ export default function Home({ onNav }: PageProps) {
 
       {/* Hero 3 — CTA video */}
       <section className="relative h-screen overflow-hidden flex items-center justify-center">
-        <video
-          src={asset('videos/Home-3.mp4')}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster={asset('images/Home-2.jpg')}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        <BackgroundVideo src="videos/Home-3.mp4" poster="images/Home-2.jpg" />
         <div className="absolute inset-0 bg-black/72" />
         <motion.div
           className="relative z-10 text-center px-8 max-w-2xl mx-auto"
@@ -198,12 +181,12 @@ export default function Home({ onNav }: PageProps) {
           <h2 className="font-display font-light text-cream leading-[1.1]" style={{ fontSize: 'clamp(36px, 4.5vw, 68px)' }}>
             Imagine the space.<br />We'll build the rest.
           </h2>
-          <p className="font-body text-[14px] font-light text-cream/55 mt-5 leading-relaxed">
+          <p className="font-body text-[14px] font-light text-cream/75 mt-5 leading-relaxed">
             We accept a limited number of new projects each season.
           </p>
           <button
             onClick={() => onNav('contact')}
-            className="mt-10 border border-cream/35 text-cream text-[11px] tracking-[0.25em] uppercase px-12 py-4 font-body hover:bg-white/10 transition-colors duration-200"
+            className="mt-10 border border-cream/35 text-cream text-[12px] tracking-[0.14em] uppercase px-12 py-4 font-body hover:bg-white/10 transition-colors duration-200"
           >Start the Conversation</button>
         </motion.div>
       </section>

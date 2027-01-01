@@ -6,7 +6,7 @@ export interface Project {
   tag: string
   year: string
   location: string
-  description: string
+  description?: string
   img: string
 }
 

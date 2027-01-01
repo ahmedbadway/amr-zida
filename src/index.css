@@ -5,6 +5,7 @@
   --color-cream:       oklch(0.992 0.002 197);
   --color-walnut:      oklch(0.635 0.162 33);
   --color-walnut-dark: oklch(0.535 0.158 33);
+  --color-walnut-light: oklch(0.775 0.115 38); /* small accent text: readable on charcoal */
   --color-sand:        oklch(0.835 0 0);
   --color-charcoal:    oklch(0.330 0.004 230);
   --color-obsidian:    oklch(0.155 0.003 250);
