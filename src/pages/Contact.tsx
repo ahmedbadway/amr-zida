@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { asset } from '../utils/asset'
+import BackgroundVideo from '../components/BackgroundVideo'
 import { CONFIG } from '../data/Config'
 
 const stagger = {
@@ -57,9 +57,9 @@ export default function Contact() {
     setOpened(true)
   }
 
-  const info = [
+  const info: { label: string; lines: string[]; href?: string }[] = [
     { label: 'Email',  lines: [CONFIG.email] },
-    { label: 'Phone',  lines: [CONFIG.phone] },
+    { label: 'Phone',  lines: [CONFIG.phone], href: `tel:${CONFIG.phone}` },
     { label: 'Hours',  lines: ['Monday — Friday', '09:30 — 18:00'] },
   ]
 
@@ -67,16 +67,7 @@ export default function Contact() {
     <div>
       {/* ── Header ── */}
       <section className="relative h-screen overflow-hidden flex items-end">
-        <video
-          src={asset('videos/Contact-BG.mp4')}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster={asset('images/Home-2.jpg')}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+        <BackgroundVideo src="videos/Contact-BG.mp4" poster="images/Home-2.jpg" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/38 to-black/5" />
         <motion.div
           className="relative z-10 max-w-6xl w-full mx-auto px-8 md:px-12 pb-18"
@@ -85,14 +76,14 @@ export default function Contact() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="text-walnut text-[10px] tracking-[0.32em] uppercase font-body font-bold block mb-4">
+          <span className="text-cream text-[12px] tracking-[0.14em] uppercase font-body font-bold block mb-4">
             Contact
           </span>
           <h1 className="font-display font-light text-cream leading-[1.05]"
             style={{ fontSize: 'clamp(48px, 6vw, 84px)' }}>
             Tell us about<br />your space.
           </h1>
-          <p className="font-body text-[15px] font-light text-cream/60 max-w-md mt-5 leading-relaxed">
+          <p className="font-body text-[15px] font-light text-cream/80 max-w-md mt-5 leading-relaxed">
             Send us a note. We respond personally within two working days.
           </p>
         </motion.div>
@@ -117,7 +108,7 @@ export default function Contact() {
                 <h3 className="font-display font-light text-cream text-[36px]">
                   One more step.
                 </h3>
-                <p className="font-body text-[14px] font-light text-cream/55 leading-relaxed max-w-sm">
+                <p className="font-body text-[14px] font-light text-cream/75 leading-relaxed max-w-sm">
                   Your message is ready in WhatsApp. Press send there and it reaches us. We reply personally within two working days.
                 </p>
                 <div className="flex flex-wrap items-center gap-x-8 gap-y-5 mt-4">
@@ -125,7 +116,7 @@ export default function Contact() {
                     href={whatsappLink(form)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-body text-[11px] tracking-[0.25em] uppercase px-10 py-4 bg-walnut hover:bg-walnut-dark text-cream transition-colors duration-250"
+                    className="font-body text-[12px] tracking-[0.14em] uppercase px-6 sm:px-10 py-4 whitespace-nowrap bg-walnut-dark hover:brightness-90 text-cream transition duration-200"
                   >
                     Open WhatsApp
                   </a>
@@ -163,7 +154,7 @@ export default function Contact() {
                   </FormField>
                   <FormField label="Service" id="service">
                     <select id="service" value={form.service} onChange={update('service')}
-                      className="w-full bg-transparent border-b border-white/15 pb-2 pt-2 font-body text-[14px] text-cream outline-none cursor-pointer focus:border-walnut transition-colors duration-200"
+                      className="w-full min-h-11 bg-transparent border-b border-white/15 pb-2 pt-2 font-body text-[16px] text-cream outline-none cursor-pointer focus:border-walnut transition-colors duration-200"
                       style={{ borderTop: 'none', borderLeft: 'none', borderRight: 'none' }}
                     >
                       {['Facade Design', 'Interior Design', 'Decoration', 'Full Service'].map(o => (
@@ -176,7 +167,7 @@ export default function Contact() {
                 <FormField label="Project Details" id="message" error={errors.message}>
                   <textarea
                     id="message" rows={5} value={form.message} onChange={update('message')}
-                    className="w-full bg-transparent border-b pb-2 pt-2 font-body text-[14px] text-cream outline-none resize-none leading-relaxed transition-colors duration-200"
+                    className="w-full bg-transparent border-b pb-2 pt-2 min-h-11 font-body text-[16px] text-cream outline-none resize-none leading-relaxed transition-colors duration-200"
                     style={{
                       borderColor: errors.message ? 'var(--color-danger)' : 'rgba(255,255,255,0.15)',
                       borderTop: 'none', borderLeft: 'none', borderRight: 'none',
@@ -188,7 +179,7 @@ export default function Contact() {
                   <motion.button
                     type="submit"
                     disabled={!CONFIG.whatsapp}
-                    className="font-body text-[11px] tracking-[0.25em] uppercase px-10 py-4 bg-walnut hover:bg-walnut-dark text-cream disabled:opacity-50 disabled:hover:bg-walnut transition-colors duration-250"
+                    className="font-body text-[12px] tracking-[0.14em] uppercase px-6 sm:px-10 py-4 whitespace-nowrap bg-walnut-dark hover:brightness-90 text-cream disabled:opacity-50 transition duration-200"
                     whileTap={{ scale: 0.97 }}
                   >
                     {CONFIG.whatsapp ? 'Send on WhatsApp' : 'Not available yet'}
@@ -207,12 +198,14 @@ export default function Contact() {
           >
             {info.map((block, i) => (
               <div key={block.label} className={i > 0 ? 'mt-8 pt-8 border-t border-white/6' : ''}>
-                <span className="text-walnut text-[9px] tracking-[0.32em] uppercase font-body font-bold block mb-3">
+                <span className="text-walnut text-[12px] tracking-[0.14em] uppercase font-body font-bold block mb-3">
                   {block.label}
                 </span>
                 {block.lines.map(line => (
-                  <p key={line} className="font-body text-[14px] font-light text-cream/60 leading-relaxed">
-                    {line}
+                  <p key={line} className="font-body text-[14px] font-light text-cream/80 leading-relaxed">
+                    {block.href
+                      ? <a href={block.href} className="inline-block py-3 -my-3 hover:text-walnut transition-colors duration-200">{line}</a>
+                      : line}
                   </p>
                 ))}
               </div>
@@ -229,14 +222,14 @@ function FormField({ label, id, error, children }: {
 }) {
   return (
     <motion.label htmlFor={id} className="block" variants={slideUp}>
-      <span className="font-body text-[11px] tracking-[0.28em] uppercase text-cream/55 block mb-2">
+      <span className="font-body text-[12px] tracking-[0.14em] uppercase text-cream/75 block mb-2">
         {label}
       </span>
       {children}
       <AnimatePresence>
         {error && (
           <motion.span
-            className="block mt-1.5 font-body text-[11px] text-red-400"
+            className="block mt-1.5 font-body text-[12px] text-red-400"
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -258,7 +251,7 @@ function TextInput({ id, type, value, onChange, hasError }: {
     <input
       id={id} type={type} value={value} onChange={onChange}
       onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-      className="w-full bg-transparent pb-2 pt-2 font-body text-[14px] text-cream outline-none transition-colors duration-200"
+      className="w-full bg-transparent pb-2 pt-2 min-h-11 font-body text-[16px] text-cream outline-none transition-colors duration-200"
       style={{
         borderBottom: `1px solid ${hasError ? 'var(--color-danger)' : focused ? 'var(--color-walnut)' : 'rgba(255,255,255,0.15)'}`,
         borderTop: 'none', borderLeft: 'none', borderRight: 'none',

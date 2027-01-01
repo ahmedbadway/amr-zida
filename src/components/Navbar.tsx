@@ -50,11 +50,11 @@ export default function Navbar({ page, onNav }: NavbarProps) {
         {/* Logo */}
         <button
           onClick={() => go('home')}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 min-h-11 group"
           aria-label="AMR ZIADA — Home"
         >
           <LogoMark className="h-8 w-8 shrink-0 text-cream transition-colors duration-300 group-hover:text-walnut" />
-          <span className="hidden sm:block font-logo text-[13px] font-semibold tracking-[0.28em] uppercase text-cream transition-colors duration-300 group-hover:text-walnut leading-none">
+          <span className="hidden sm:block font-logo text-[13px] font-semibold tracking-[0.14em] uppercase text-cream transition-colors duration-300 group-hover:text-walnut leading-none">
             AMR ZIADA
           </span>
         </button>
@@ -65,15 +65,15 @@ export default function Navbar({ page, onNav }: NavbarProps) {
             <button
               key={l.id}
               onClick={() => onNav(l.id)}
-              className={`relative text-[11px] tracking-[0.22em] uppercase transition-colors duration-200 pb-0.5 ${
-                page === l.id ? 'text-cream' : 'text-cream/50 hover:text-cream/90'
+              className={`relative text-[12px] tracking-[0.14em] uppercase transition-colors duration-200 py-3 ${
+                page === l.id ? 'text-cream' : 'text-cream/90 hover:text-cream'
               }`}
             >
               {l.label}
               {page === l.id && (
                 <motion.span
                   layoutId="nav-underline"
-                  className="absolute -bottom-0.5 left-0 right-0 h-px bg-walnut"
+                  className="absolute bottom-2 left-0 right-0 h-px bg-walnut"
                 />
               )}
             </button>
@@ -83,7 +83,7 @@ export default function Navbar({ page, onNav }: NavbarProps) {
         {/* Desktop CTA */}
         <motion.button
           onClick={() => onNav('contact')}
-          className="hidden md:inline-block text-[11px] tracking-[0.22em] uppercase px-5 py-2.5 border border-cream/30 text-cream/80 hover:text-cream hover:border-cream/60 transition-all duration-250"
+          className="hidden md:inline-block text-[12px] tracking-[0.14em] uppercase px-5 py-2.5 border border-cream/30 text-cream hover:border-cream/60 transition-all duration-250"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
@@ -93,7 +93,7 @@ export default function Navbar({ page, onNav }: NavbarProps) {
         {/* Mobile menu toggle */}
         <button
           onClick={() => setMenuOpen(o => !o)}
-          className="md:hidden relative w-9 h-9 flex items-center justify-center text-cream"
+          className="md:hidden relative w-11 h-11 -mr-3 flex items-center justify-center text-cream"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
         >
@@ -113,6 +113,12 @@ export default function Navbar({ page, onNav }: NavbarProps) {
         </button>
       </div>
 
+      {/* Shade behind the menu while it sits on a bright photo */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-x-0 top-0 h-32 -z-10 pointer-events-none bg-gradient-to-b from-black/80 via-black/55 to-transparent transition-opacity duration-300 ${scrolled || menuOpen ? 'opacity-0' : 'opacity-100'}`}
+      />
+
       {/* Mobile drawer */}
       <AnimatePresence>
         {menuOpen && (
@@ -128,7 +134,7 @@ export default function Navbar({ page, onNav }: NavbarProps) {
                 <button
                   key={l.id}
                   onClick={() => go(l.id)}
-                  className={`text-left font-display text-[22px] font-light py-2 transition-colors duration-200 ${
+                  className={`text-left font-display text-[22px] font-light py-2.5 transition-colors duration-200 ${
                     page === l.id ? 'text-walnut' : 'text-cream/80 hover:text-cream'
                   }`}
                 >
@@ -137,7 +143,7 @@ export default function Navbar({ page, onNav }: NavbarProps) {
               ))}
               <button
                 onClick={() => go('contact')}
-                className="mt-4 text-center text-[11px] tracking-[0.25em] uppercase px-6 py-4 bg-cream text-charcoal"
+                className="mt-4 text-center text-[12px] tracking-[0.14em] uppercase px-6 py-4 bg-cream text-charcoal"
               >
                 Book Consult
               </button>
